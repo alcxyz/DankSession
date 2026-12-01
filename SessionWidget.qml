@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginComponent {
@@ -201,7 +202,7 @@ PluginComponent {
 
     Component {
         id: compactBarIcon
-        DankIcon {
+        DIcon {
             name: "restore_page"
             size: root.iconSize
             color: root.hasError ? Theme.error
@@ -302,7 +303,7 @@ PluginComponent {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             flickableDirection: Flickable.VerticalFlick
-            ScrollBar.vertical: DankScrollbar { targetFlickable: savedList }
+            ScrollBar.vertical: DScrollbar { targetFlickable: savedList }
 
             Column {
                 id: savedRows
@@ -373,21 +374,21 @@ PluginComponent {
         Row {
             width: parent.width
             spacing: Theme.spacingS
-            DankButton {
+            DButton {
                 width: (parent.width - Theme.spacingS * 2) / 3
                 buttonHeight: 36
                 text: "Save now"
                 enabled: !root.busy
                 onClicked: root.actionRequested("capture", false)
             }
-            DankButton {
+            DButton {
                 width: (parent.width - Theme.spacingS * 2) / 3
                 buttonHeight: 36
                 text: "Preview"
                 enabled: !root.busy && !root.statusError && root.savedWindows.length > 0
                 onClicked: root.actionRequested("restore", true)
             }
-            DankButton {
+            DButton {
                 width: (parent.width - Theme.spacingS * 2) / 3
                 buttonHeight: 36
                 text: "Restore"
