@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell.Io
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: root
@@ -249,8 +250,8 @@ Column {
     Flow {
         width: parent.width
         spacing: Theme.spacingS
-        DankButton { text: "Add manually"; iconName: "add"; enabled: !root.busy && !!root.revision; onClicked: root.beginEdit(null, null) }
-        DankButton {
+        DButton { text: "Add manually"; iconName: "add"; enabled: !root.busy && !!root.revision; onClicked: root.beginEdit(null, null) }
+        DButton {
             text: root.pickerOpen ? "Hide open applications" : "Choose open application…"
             iconName: "apps"
             enabled: !root.busy && !!root.revision
@@ -262,7 +263,7 @@ Column {
                 }
             }
         }
-        DankButton { text: root.busy ? "Loading…" : "Refresh"; iconName: "refresh"; enabled: !root.busy; onClicked: root.refresh() }
+        DButton { text: root.busy ? "Loading…" : "Refresh"; iconName: "refresh"; enabled: !root.busy; onClicked: root.refresh() }
     }
 
     Column {
@@ -274,7 +275,7 @@ Column {
             font.weight: Font.Medium
             color: Theme.surfaceText
         }
-        DankTextField {
+        DTextField {
             id: appSearch
             width: parent.width
             placeholderText: "Search application identifiers"
@@ -291,7 +292,7 @@ Column {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             flickableDirection: Flickable.VerticalFlick
-            ScrollBar.vertical: DankScrollbar {}
+            ScrollBar.vertical: DScrollbar {}
             Column {
                 id: appList
                 width: appFlickable.width - 12
@@ -309,7 +310,7 @@ Column {
                             color: Theme.surfaceText
                             wrapMode: Text.WrapAnywhere
                         }
-                        DankButton {
+                        DButton {
                             id: chooseButton
                             text: "Exclude…"
                             enabled: !root.busy && !!root.revision
@@ -348,7 +349,7 @@ Column {
                 font.weight: Font.Bold
                 color: Theme.surfaceText
             }
-            DankTextField {
+            DTextField {
                 id: appInput
                 width: parent.width
                 visible: !root.advanced
@@ -363,7 +364,7 @@ Column {
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.WordWrap
             }
-            DankButton {
+            DButton {
                 visible: !root.advanced
                 text: "Advanced matching…"
                 onClicked: root.showAdvanced()
@@ -379,9 +380,9 @@ Column {
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.WordWrap
                 }
-                DankTextField { id: initialClassInput; width: parent.width; labelText: "Initial application class pattern"; placeholderText: "^thunderbird$" }
-                DankTextField { id: classInput; width: parent.width; labelText: "Window class pattern (optional)" }
-                DankTextField { id: titleInput; width: parent.width; labelText: "Window title pattern (optional)" }
+                DTextField { id: initialClassInput; width: parent.width; labelText: "Initial application class pattern"; placeholderText: "^thunderbird$" }
+                DTextField { id: classInput; width: parent.width; labelText: "Window class pattern (optional)" }
+                DTextField { id: titleInput; width: parent.width; labelText: "Window title pattern (optional)" }
                 StyledText {
                     width: parent.width
                     visible: titleInput.text !== ""
@@ -419,12 +420,12 @@ Column {
             Flow {
                 width: parent.width
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     text: root.editIndex < 0 ? "Confirm exclusion" : "Save changes"
                     enabled: root.previewReady && !root.busy
                     onClicked: root.updateRule(root.editIndex < 0 ? "add" : "update", root.editIndex, root.draftMatch())
                 }
-                DankButton { text: "Cancel"; onClicked: root.editorOpen = false }
+                DButton { text: "Cancel"; onClicked: root.editorOpen = false }
             }
         }
     }
@@ -451,9 +452,9 @@ Column {
                 width: parent.width
                 spacing: Theme.spacingS
                 enabled: !root.busy
-                DankButton { text: "Edit"; onClicked: root.beginEdit(modelData, null) }
-                DankButton { text: modelData.disabled ? "Enable" : "Disable"; onClicked: root.toggleRule(modelData) }
-                DankButton { text: "Remove…"; onClicked: { root.editorOpen = false; root.removeIndex = modelData.index } }
+                DButton { text: "Edit"; onClicked: root.beginEdit(modelData, null) }
+                DButton { text: modelData.disabled ? "Enable" : "Disable"; onClicked: root.toggleRule(modelData) }
+                DButton { text: "Remove…"; onClicked: { root.editorOpen = false; root.removeIndex = modelData.index } }
             }
             Column {
                 width: parent.width
@@ -469,8 +470,8 @@ Column {
                     width: parent.width
                     spacing: Theme.spacingS
                     enabled: !root.busy
-                    DankButton { text: "Confirm removal"; onClicked: root.updateRule("remove", modelData.index, null) }
-                    DankButton { text: "Cancel"; onClicked: root.removeIndex = -1 }
+                    DButton { text: "Confirm removal"; onClicked: root.updateRule("remove", modelData.index, null) }
+                    DButton { text: "Cancel"; onClicked: root.removeIndex = -1 }
                 }
             }
         }
