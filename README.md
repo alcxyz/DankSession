@@ -45,7 +45,7 @@ Installing the DMS widget alone does not install or start the backend.
 ### Nix / Home Manager
 
 ```nix
-inputs.danksession.url = "github:alcxyz/DankSession/v0.3.5";
+inputs.danksession.url = "github:alcxyz/DankSession/v0.4.0";
 ```
 
 ```nix
@@ -74,7 +74,7 @@ The service starts with the next graphical session. `autoStart` defaults to
 Package the backend and widget together (Go 1.24 or newer and Python 3):
 
 ```sh
-git clone --branch v0.3.5 https://github.com/alcxyz/DankSession.git
+git clone --branch v0.4.0 https://github.com/alcxyz/DankSession.git
 cd DankSession
 python3 scripts/package.py --release --output dist/release
 install -Dm755 dist/release/bin/danksession "$HOME/.local/bin/danksession"

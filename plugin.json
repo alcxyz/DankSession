@@ -2,7 +2,7 @@
   "id": "dankSession",
   "name": "DankSession",
   "description": "Capture and restore application windows, workspaces, and layout",
-  "version": "0.3.6",
+  "version": "0.4.0",
   "requires_dms": ">=2.0.0",
   "author": "alcxyz",
   "icon": "restore_page",
