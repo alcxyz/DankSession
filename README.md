@@ -1,10 +1,14 @@
 # DankSession
 
 Application session restoration for
-[DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) on
+[Dux Shell (DMS, formerly DankMaterialShell)](https://github.com/duxlabs-dev/dux-shell) on
 Hyprland. DankSession remembers open windows, workspaces, outputs,
 scrolling-column widths, focused windows, and floating geometry. A single Go
 binary provides the background service and the commands the DMS widget uses.
+
+Requires DMS 2.0 or newer. On DMS 1.x use
+[0.3.6](https://github.com/alcxyz/DankSession/releases/tag/v0.3.6), the last version that
+supports it.
 
 ![DankSession showing saved windows, workspaces, and restore actions](assets/screenshot.png)
 
@@ -30,7 +34,7 @@ tmux project switching instead of desktop windows.
 
 ## Requirements
 
-Hyprland, DankMaterialShell, `hyprctl`, and the `danksession` backend.
+Hyprland, DMS 2.0 or newer, `hyprctl`, and the `danksession` backend.
 Relaunching applications needs systemd 254 or newer. Size restoration targets
 Hyprland's Lua scrolling layout; other compositors are not supported yet.
 
@@ -74,9 +78,9 @@ git clone --branch v0.3.5 https://github.com/alcxyz/DankSession.git
 cd DankSession
 python3 scripts/package.py --release --output dist/release
 install -Dm755 dist/release/bin/danksession "$HOME/.local/bin/danksession"
-mkdir -p "$HOME/.config/DankMaterialShell/plugins/DankSession"
+mkdir -p "$HOME/.config/dms/plugins/DankSession"
 cp -R dist/release/share/dms-plugins/DankSession/. \
-  "$HOME/.config/DankMaterialShell/plugins/DankSession/"
+  "$HOME/.config/dms/plugins/DankSession/"
 ```
 
 Create `~/.config/systemd/user/danksession.service`:

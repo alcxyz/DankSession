@@ -6,6 +6,10 @@ as its GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- **Requires DMS 2.0 or newer.** The plugin now uses the widgets that replaced the deprecated ones ([#5](https://github.com/alcxyz/DankSession/pull/5) by bbedward) and will not load on DMS 1.x. If you are still on 1.x, stay on [0.3.6](https://github.com/alcxyz/DankSession/releases/tag/v0.3.6) and do not update the plugin: the DMS 1.x plugin manager always installs the newest version.
+
 ## [0.3.6] - 2026-09-20
 
 - Reorganized the README to keep what the plugin is, requirements, install, a first-run checklist, and a table of guides; widget behavior, application rules, restore behavior and limitations, and the command table moved into `docs/widget.md`, `docs/configuration.md`, and `docs/cli.md`, with the development and design notes folded into `CONTRIBUTING.md`.
