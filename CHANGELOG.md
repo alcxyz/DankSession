@@ -6,6 +6,10 @@ as its GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- Arch Linux users can install the backend, its service and the widget together from the AUR, as `dux-shell-plugin-danksession`.
+
 ## [0.4.0] - 2026-12-25
 
 ### Changed

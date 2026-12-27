@@ -6,3 +6,4 @@
 - [ADR-004](ADR-004-private-versioned-state.md): Store private, versioned snapshots outside configuration repositories.
 
 - [ADR-005](ADR-005-packaged-build-identity.md): Package a matching development identity for plugin and helper.
+- [ADR-006](ADR-006-aur-package.md): Publish an AUR package from the released source.

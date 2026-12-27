@@ -2,6 +2,7 @@
 set -euo pipefail
 
 python3 -m unittest discover -s tests -p 'test_package.py'
+bash tests/test_aur_publish.sh
 
 # The shared CI runner does not necessarily provide ripgrep.
 has_match() {
