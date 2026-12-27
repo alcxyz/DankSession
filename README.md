@@ -71,6 +71,18 @@ The service starts with the next graphical session. `autoStart` defaults to
 
 ### Arch Linux (AUR)
 
+An earlier manual install is used instead of the package, and its service keeps
+running. If you have one, remove it first:
+
+```sh
+systemctl --user disable --now danksession.service
+rm -r ~/.config/dms/plugins/DankSession
+rm ~/.local/bin/danksession ~/.config/systemd/user/danksession.service
+systemctl --user daemon-reload
+```
+
+Then install the package and start its service:
+
 ```sh
 yay -S dux-shell-plugin-danksession
 systemctl --user enable --now danksession.service
@@ -79,16 +91,6 @@ systemctl --user enable --now danksession.service
 [This package](https://aur.archlinux.org/packages/dux-shell-plugin-danksession)
 installs the backend, its service and the widget. The service needs a session that
 activates `graphical-session.target`, as described below.
-
-An earlier manual install is used instead of the package, and its service keeps
-running. Remove it before you start the packaged service:
-
-```sh
-systemctl --user disable --now danksession.service
-rm -r ~/.config/dms/plugins/DankSession
-rm ~/.local/bin/danksession ~/.config/systemd/user/danksession.service
-systemctl --user daemon-reload
-```
 
 ### Manual
 
